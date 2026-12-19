@@ -106,18 +106,18 @@
       <button class="modal-close" id="closeModal" aria-label="Close">×</button>
       <span class="eyebrow">WELCOME TO BRAINSTORMU</span>
       <h2>Log in or create an account</h2>
-      <p class="modal-intro">Choose a sign-in method. Account services are not connected yet, so this preview will explain what happens next.</p>
-      <button class="social-button auth-preview" type="button" data-auth="Google sign-in">◎ &nbsp; Continue with Google <small>Setup required</small></button>
+      <p class="modal-intro">Sign in to your BrainstormU account or create a new one.</p>
+      <button class="social-button" id="googleLogin" type="button">◎ &nbsp; Continue with Google</button>
       <div class="or-line"><span>or</span></div>
-      <label for="emailInput">Email address</label><input id="emailInput" type="email" placeholder="Email sign-in will be available after setup" disabled>
-      <label for="passwordInput">Password</label><input id="passwordInput" type="password" placeholder="Password sign-in will be available after setup" disabled>
-      <button class="primary-button full-button auth-preview" type="button" data-auth="Email and password sign-in">Continue with email</button>
-      <button class="phone-login auth-preview" type="button" data-auth="Mobile number and OTP sign-in">Continue with mobile number</button>
-      <p class="auth-status" id="authStatus" role="status" aria-live="polite">These options are previews only. No login details are collected.</p>
-      <p class="demo-note">Google, email and mobile login will work after we connect the secure authentication service.</p>
+      <label for="emailInput">Email address</label><input id="emailInput" type="email" placeholder="Enter your email" autocomplete="email">
+      <label for="passwordInput">Password</label><input id="passwordInput" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+      <button class="primary-button full-button" id="emailLogin" type="button">Log in with email</button>
+      <button class="phone-login" id="toggleSignup" type="button">New here? Create an account</button>
+      <p class="auth-status" id="authStatus" role="status" aria-live="polite">Your password is handled securely by Firebase.</p>
+      <p class="demo-note">Mobile OTP login is not enabled yet.</p>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
