@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainstormU | Learn. Practice. Improve.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">B</span> Brainstorm<span class="brand-u">U</span></a>
+    <nav>
+      <button class="nav-link active" data-page="home">Home</button>
+      <button class="nav-link" data-page="quizzes">Explore quizzes</button>
+      <button class="nav-link" data-page="about">About</button>
+    </nav>
+    <button class="login-button" id="loginButton">Log in</button>
+  </header>
+
+  <main>
+    <section class="page active" id="homePage">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">A SIMPLE WAY TO KEEP LEARNING</span>
+          <h1>Make learning a<br><span>daily habit.</span></h1>
+          <p>Practice with short quizzes, check what you know, and keep getting better—one step at a time.</p>
+          <div class="hero-actions">
+            <button class="primary-button" data-go="quizzes">Explore quizzes</button>
+            <button class="secondary-button" data-go="about">How it works</button>
+          </div>
+          <div class="small-note">Free practice • Simple quizzes • Learn at your own pace</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-top"><span>YOUR NEXT CHALLENGE</span><span class="dot"></span></div>
+          <div class="question-icon">?</div>
+          <h3>Ready to test yourself?</h3>
+          <p>Choose a topic and try a quick quiz.</p>
+          <div class="mini-progress"><span></span></div>
+          <div class="hero-card-bottom"><span>Small steps add up.</span><strong>→</strong></div>
+        </div>
+      </div>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <div><span class="eyebrow">GET STARTED</span><h2>What would you like to practise?</h2></div>
+          <button class="text-button" data-go="quizzes">See all quizzes →</button>
+        </div>
+        <div class="category-grid">
+          <article class="category-card blue"><div class="category-icon">✎</div><h3>General Knowledge</h3><p>Explore facts from around the world.</p><button data-category="General Knowledge">Try a quiz →</button></article>
+          <article class="category-card green"><div class="category-icon">∑</div><h3>Mathematics</h3><p>Build confidence with numbers.</p><button data-category="Mathematics">Try a quiz →</button></article>
+          <article class="category-card yellow"><div class="category-icon">⌘</div><h3>Computer Science</h3><p>Practise basic computer concepts.</p><button data-category="Computer Science">Try a quiz →</button></article>
+        </div>
+      </section>
+
+      <section class="bottom-banner">
+        <div><span class="eyebrow">YOUR LEARNING JOURNEY</span><h2>Learn something new today.</h2><p>Pick a quiz, give it your best, and see how you did.</p></div>
+        <button class="primary-button" data-go="quizzes">Start practising</button>
+      </section>
+    </section>
+
+    <section class="page" id="quizzesPage">
+      <div class="page-heading"><span class="eyebrow">QUIZ LIBRARY</span><h1>Explore quizzes</h1><p>Choose a subject and start practising. You can take your time.</p></div>
+      <div class="filter-row">
+        <input id="searchInput" type="search" placeholder="Search quizzes..." aria-label="Search quizzes">
+        <select id="categoryFilter" aria-label="Filter by category"><option value="All">All subjects</option><option>General Knowledge</option><option>Mathematics</option><option>Computer Science</option></select>
+      </div>
+      <div class="quiz-grid" id="quizGrid"></div>
+    </section>
+
+    <section class="page" id="aboutPage">
+      <div class="page-heading"><span class="eyebrow">ABOUT BRAINSTORMU</span><h1>Learning can be simple.</h1><p>BrainstormU is a place to practise what you know, discover what you don't, and improve at your own pace.</p></div>
+      <div class="about-grid">
+        <article class="about-card"><div class="category-icon blue-icon">01</div><h3>Choose a topic</h3><p>Browse simple quizzes across different subjects.</p></article>
+        <article class="about-card"><div class="category-icon green-icon">02</div><h3>Answer questions</h3><p>Take a quiz and select the answers you think are right.</p></article>
+        <article class="about-card"><div class="category-icon yellow-icon">03</div><h3>See your result</h3><p>Check your score and learn from the explanations.</p></article>
+      </div>
+      <div class="notice"><strong>Project preview</strong><p>This is the first website version. Account sign-in, Google login, phone OTP and online weekly reports will be connected in a later step.</p></div>
+    </section>
+
+    <section class="page" id="quizPage">
+      <div class="quiz-shell">
+        <button class="back-button" id="backToQuizzes">← Back to quizzes</button>
+        <div class="quiz-meta"><span id="quizCategory">SUBJECT</span><span id="questionCount">QUESTION 1 OF 5</span></div>
+        <div class="quiz-progress"><span id="quizProgress"></span></div>
+        <h1 id="questionText">Question goes here</h1>
+        <div id="answerList" class="answer-list"></div>
+        <div class="quiz-footer"><span id="feedback" aria-live="polite">Choose one answer to continue.</span><button class="primary-button" id="nextQuestion" disabled>Next question →</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="resultPage">
+      <div class="result-card">
+        <div class="result-icon">✓</div><span class="eyebrow">QUIZ COMPLETED</span>
+        <h1>Good effort!</h1>
+        <div class="score" id="scoreText">0 / 5</div>
+        <p id="resultMessage">Your result will appear here.</p>
+        <div class="result-actions"><button class="primary-button" id="retryQuiz">Try again</button><button class="secondary-button" id="resultBack">Explore more quizzes</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#" data-page="home"><span class="brand-mark">B</span> Brainstorm<span class="brand-u">U</span></a><span>Think. Learn. Challenge Yourself.</span><span>© 2026 BrainstormU</span></footer>
+
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <span class="eyebrow">WELCOME TO BRAINSTORMU</span>
+      <h2>Log in or create an account</h2>
+      <p class="modal-intro">Choose a sign-in method. Account services are not connected yet, so this preview will explain what happens next.</p>
+      <button class="social-button auth-preview" type="button" data-auth="Google sign-in">◎ &nbsp; Continue with Google <small>Setup required</small></button>
+      <div class="or-line"><span>or</span></div>
+      <label for="emailInput">Email address</label><input id="emailInput" type="email" placeholder="Email sign-in will be available after setup" disabled>
+      <label for="passwordInput">Password</label><input id="passwordInput" type="password" placeholder="Password sign-in will be available after setup" disabled>
+      <button class="primary-button full-button auth-preview" type="button" data-auth="Email and password sign-in">Continue with email</button>
+      <button class="phone-login auth-preview" type="button" data-auth="Mobile number and OTP sign-in">Continue with mobile number</button>
+      <p class="auth-status" id="authStatus" role="status" aria-live="polite">These options are previews only. No login details are collected.</p>
+      <p class="demo-note">Google, email and mobile login will work after we connect the secure authentication service.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
