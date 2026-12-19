@@ -53,11 +53,109 @@ document.getElementById("backToQuizzes").addEventListener("click",()=>showPage("
 document.getElementById("retryQuiz").addEventListener("click",()=>startQuiz(lastQuiz));
 document.getElementById("resultBack").addEventListener("click",()=>showPage("quizzes"));
 const modal=document.getElementById("loginModal");
-document.getElementById("loginButton").addEventListener("click",()=>modal.classList.add("show"));
 document.getElementById("closeModal").addEventListener("click",()=>modal.classList.remove("show"));
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
-document.querySelectorAll("[data-auth]").forEach(button=>button.addEventListener("click",()=>{
-  const status=document.getElementById("authStatus");
-  status.textContent=button.dataset.auth+" is not connected yet. We will activate it after setting up BrainstormU's secure authentication service. This preview does not send or save any personal information.";
-}));
 renderQuizzes();
+
+// Firebase Authentication
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
+  getRedirectResult, onAuthStateChanged, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC4zD8kfTSaQbfuO2MvvvzShzJlwSnM4DU",
+  authDomain: "brainstormu.firebaseapp.com",
+  projectId: "brainstormu",
+  storageBucket: "brainstormu.firebasestorage.app",
+  messagingSenderId: "885075418543",
+  appId: "1:885075418543:web:26e2099711453b7cc0a35a"
+};
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const googleProvider = new GoogleAuthProvider();
+const authStatus = document.getElementById("authStatus");
+const emailInput = document.getElementById("emailInput");
+const passwordInput = document.getElementById("passwordInput");
+const emailLoginButton = document.getElementById("emailLogin");
+const toggleSignupButton = document.getElementById("toggleSignup");
+let createAccountMode = false;
+
+function showAuthMessage(message, isError=false) {
+  authStatus.textContent = message;
+  authStatus.style.background = isError ? "#fff1f1" : "#f1f4ff";
+  authStatus.style.color = isError ? "#a33b3b" : "#3857a6";
+}
+function friendlyAuthError(error) {
+  const messages = {
+    "auth/invalid-email": "Please enter a valid email address.",
+    "auth/missing-password": "Please enter your password.",
+    "auth/weak-password": "Choose a password with at least 6 characters.",
+    "auth/email-already-in-use": "An account with this email already exists. Please log in.",
+    "auth/invalid-credential": "Email or password is incorrect.",
+    "auth/user-not-found": "No account found. Create an account first.",
+    "auth/wrong-password": "Incorrect password. Please try again.",
+    "auth/popup-closed-by-user": "The Google sign-in window was closed before completion.",
+    "auth/unauthorized-domain": "This website domain is not authorised in Firebase. Add brainstormu.netlify.app under Authentication → Settings → Authorised domains."
+  };
+  return messages[error.code] || `Sign-in failed (${error.code || "unknown error"}). Please try again.`;
+}
+
+emailLoginButton.addEventListener("click", async () => {
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+  if (!email || !password) return showAuthMessage("Enter your email address and password.", true);
+  emailLoginButton.disabled = true;
+  showAuthMessage(createAccountMode ? "Creating your account…" : "Signing you in…");
+  try {
+    if (createAccountMode) await createUserWithEmailAndPassword(auth, email, password);
+    else await signInWithEmailAndPassword(auth, email, password);
+    modal.classList.remove("show");
+  } catch (error) { showAuthMessage(friendlyAuthError(error), true); }
+  finally { emailLoginButton.disabled = false; }
+});
+
+toggleSignupButton.addEventListener("click", () => {
+  createAccountMode = !createAccountMode;
+  emailLoginButton.textContent = createAccountMode ? "Create account" : "Log in with email";
+  toggleSignupButton.textContent = createAccountMode ? "Already have an account? Log in" : "New here? Create an account";
+  passwordInput.autocomplete = createAccountMode ? "new-password" : "current-password";
+  showAuthMessage(createAccountMode ? "Enter your email and create a password (at least 6 characters)." : "Enter your email and password to log in.");
+});
+
+document.getElementById("googleLogin").addEventListener("click", async () => {
+  try {
+    showAuthMessage("Connecting to Google…");
+    await signInWithPopup(auth, googleProvider);
+    modal.classList.remove("show");
+  } catch (error) {
+    if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {
+      try { await signInWithRedirect(auth, googleProvider); }
+      catch (redirectError) { showAuthMessage(friendlyAuthError(redirectError), true); }
+    } else showAuthMessage(friendlyAuthError(error), true);
+  }
+});
+
+getRedirectResult(auth).catch(error => showAuthMessage(friendlyAuthError(error), true));
+onAuthStateChanged(auth, user => {
+  const loginButton = document.getElementById("loginButton");
+  if (user) {
+    loginButton.textContent = "Log out";
+    loginButton.title = user.email || user.displayName || "Signed in";
+    document.querySelector(".modal h2").textContent = "You're signed in";
+    showAuthMessage(`Signed in as ${user.email || user.displayName || "your Google account"}.`);
+  } else {
+    loginButton.textContent = "Log in";
+    loginButton.title = "";
+    document.querySelector(".modal h2").textContent = "Log in or create an account";
+  }
+});
+
+document.getElementById("loginButton").addEventListener("click", async () => {
+  if (auth.currentUser) {
+    try { await signOut(auth); }
+    catch (error) { showAuthMessage(friendlyAuthError(error), true); }
+  } else modal.classList.add("show");
+});
